@@ -4,19 +4,20 @@ import jakarta.validation.constraints.*;
 
 public class RegisterReq {
 
-    @NotBlank(message = "User name is required")
-    @Size(max = 50, message = "User name must not exceed 50 characters")
+    @NotBlank(message = "請輸入使用者名稱")
+    @Size(max = 50, message = "使用者名稱不可超過 50 個字元")
     private String userName;
 
-    @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^09\\d{8}$", message = "Phone must be a valid Taiwan mobile number (09xxxxxxxx)")
+    @NotBlank(message = "請輸入手機號碼")
+    @Pattern(regexp = "^09\\d{8}$", message = "手機號碼格式不正確（需為 09xxxxxxxx）")
     private String phone;
 
-    @Email(message = "Invalid email format")
+    @NotBlank(message = "請輸入 Email")
+    @Email(message = "Email 格式不正確")
     private String email;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 8, message = "Password must be at least 8 characters")
+    @NotBlank(message = "請輸入密碼")
+    @Size(min = 8, message = "密碼至少需要 8 個字元")
     private String password;
 
     private String biography;

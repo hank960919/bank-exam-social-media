@@ -4,10 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 
 public class VerifyOtpReq {
 
-    @NotBlank(message = "Phone number is required")
+    @NotBlank(message = "請輸入手機號碼")
     private String phone;
 
-    @NotBlank(message = "Verification code is required")
+    @NotBlank(message = "請輸入驗證碼")
     private String otp;
 
     public String getPhone() { return phone; }

@@ -10,8 +10,8 @@
         <label>手機號碼</label>
         <input v-model="form.phone" placeholder="09xxxxxxxx" required />
 
-        <label>Email（選填）</label>
-        <input v-model="form.email" type="email" placeholder="your@email.com" />
+        <label>Email</label>
+        <input v-model="form.email" type="email" placeholder="your@email.com" required />
 
         <label>密碼</label>
         <input v-model="form.password" type="password" placeholder="至少 8 個字元" required />
@@ -47,9 +47,10 @@ async function handleRegister() {
       error.value = res.data.message
     }
   } catch (e) {
-    const status = e.response?.status
+    const status = e.response?.status ?? 'Network'
     const msg    = e.response?.data?.message || e.response?.data?.error || e.message
-    error.value  = `[${status ?? 'Network'}] ${msg || '未知錯誤'}`
+    console.error(`[${status}]`, msg, e)
+    error.value  = msg || '發生未知錯誤，請稍後再試'
   } finally {
     loading.value = false
   }

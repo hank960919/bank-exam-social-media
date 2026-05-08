@@ -4,10 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 
 public class LoginReq {
 
-    @NotBlank(message = "Phone number is required")
+    @NotBlank(message = "請輸入手機號碼")
     private String phone;
 
-    @NotBlank(message = "Password is required")
+    @NotBlank(message = "請輸入密碼")
     private String password;
 
     public String getPhone()    { return phone; }

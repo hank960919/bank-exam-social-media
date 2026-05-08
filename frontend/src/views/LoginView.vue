@@ -60,9 +60,10 @@ async function handleLogin() {
       error.value = res.data.message
     }
   } catch (e) {
-    const status = e.response?.status
+    const status = e.response?.status ?? 'Network'
     const msg    = e.response?.data?.message || e.response?.data?.error || e.message
-    error.value  = `[${status ?? 'Network'}] ${msg || '未知錯誤'}`
+    console.error(`[${status}]`, msg, e)
+    error.value  = msg || '發生未知錯誤，請稍後再試'
   } finally {
     loading.value = false
   }
@@ -82,9 +83,10 @@ async function handleVerifyOtp() {
       error.value = res.data.message
     }
   } catch (e) {
-    const status = e.response?.status
+    const status = e.response?.status ?? 'Network'
     const msg    = e.response?.data?.message || e.response?.data?.error || e.message
-    error.value  = `[${status ?? 'Network'}] ${msg || '未知錯誤'}`
+    console.error(`[${status}]`, msg, e)
+    error.value  = msg || '發生未知錯誤，請稍後再試'
   } finally {
     loading.value = false
   }

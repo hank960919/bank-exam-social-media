@@ -8,6 +8,7 @@ import bank_exam.demo.req.RegisterReq;
 import bank_exam.demo.req.VerifyOtpReq;
 import bank_exam.demo.res.BasicRes;
 import org.mindrot.jbcrypt.BCrypt;
+import org.springframework.mail.MailException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -45,13 +46,14 @@ public class UserService {
         if (user == null || !BCrypt.checkpw(req.getPassword(), user.getPassword())) {
             return new BasicRes<>(ReplyMessage.BAD_REQUEST, ReplyMessage.LOGIN_FAILED);
         }
-        if (user.getEmail() == null || user.getEmail().isBlank()) {
-            return new BasicRes<>(ReplyMessage.BAD_REQUEST, "請先設定 Email 才能使用驗證碼登入");
-        }
-
         String otp = String.format("%06d", new Random().nextInt(1_000_000));
         otpStore.put(req.getPhone(), new OtpEntry(otp, user.getUserId(), user.getUserName()));
-        emailService.sendOtp(user.getEmail(), otp);
+        try {
+            emailService.sendOtp(user.getEmail(), otp);
+        } catch (MailException e) {
+            otpStore.remove(req.getPhone());
+            return new BasicRes<>(ReplyMessage.SERVER_ERROR, "Email 寄送失敗，請確認 SMTP 設定是否正確");
+        }
 
         return new BasicRes<>(ReplyMessage.OTP_SENT, ReplyMessage.OTP_SENT_MSG);
     }

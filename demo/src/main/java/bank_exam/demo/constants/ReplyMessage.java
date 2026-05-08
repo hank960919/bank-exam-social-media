@@ -11,20 +11,20 @@ public class ReplyMessage {
     public static final int CONFLICT   = 409;
     public static final int SERVER_ERROR = 500;
 
-    public static final String SUCCESS_MSG       = "Success";
-    public static final String REGISTER_SUCCESS  = "Registration successful";
-    public static final String LOGIN_SUCCESS     = "Login successful";
-    public static final String OTP_SENT_MSG     = "Verification code sent to your email";
-    public static final String OTP_INVALID      = "Invalid or expired verification code";
-    public static final String LOGOUT_SUCCESS    = "Logout successful";
-    public static final String PHONE_EXISTS      = "Phone number already registered";
-    public static final String LOGIN_FAILED      = "Invalid phone number or password";
-    public static final String NOT_LOGGED_IN     = "Please login first";
-    public static final String NO_PERMISSION     = "You don't have permission to perform this action";
-    public static final String POST_NOT_FOUND    = "Post not found";
-    public static final String POST_CREATED      = "Post created successfully";
-    public static final String POST_UPDATED      = "Post updated successfully";
-    public static final String POST_DELETED      = "Post deleted successfully";
-    public static final String COMMENT_CREATED   = "Comment added successfully";
-    public static final String SERVER_ERROR_MSG  = "Internal server error";
+    public static final String SUCCESS_MSG       = "成功";
+    public static final String REGISTER_SUCCESS  = "註冊成功";
+    public static final String LOGIN_SUCCESS     = "登入成功";
+    public static final String OTP_SENT_MSG     = "驗證碼已寄至你的 Email";
+    public static final String OTP_INVALID      = "驗證碼無效或已過期";
+    public static final String LOGOUT_SUCCESS    = "登出成功";
+    public static final String PHONE_EXISTS      = "此手機號碼已被註冊";
+    public static final String LOGIN_FAILED      = "手機號碼或密碼錯誤";
+    public static final String NOT_LOGGED_IN     = "請先登入";
+    public static final String NO_PERMISSION     = "你沒有權限執行此操作";
+    public static final String POST_NOT_FOUND    = "找不到此貼文";
+    public static final String POST_CREATED      = "貼文發布成功";
+    public static final String POST_UPDATED      = "貼文更新成功";
+    public static final String POST_DELETED      = "貼文刪除成功";
+    public static final String COMMENT_CREATED   = "留言新增成功";
+    public static final String SERVER_ERROR_MSG  = "伺服器發生錯誤，請稍後再試";
 }

@@ -30,7 +30,7 @@ public class LoginInterceptor implements HandlerInterceptor {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write(
-                    "{\"code\":401,\"message\":\"Please login first\"}"
+                    "{\"code\":401,\"message\":\"請先登入\"}"
             );
             return false;
         }
