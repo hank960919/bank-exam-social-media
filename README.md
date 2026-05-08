@@ -1,4 +1,4 @@
-# 社群媒體平台
+# 💬 社群媒體平台
 
 玉山銀行 [新進Java] 後端工程師實作題
 
@@ -9,20 +9,20 @@
 | 層級 | 技術 |
 |------|------|
 | 前端 | Vue 3 + Vue Router + Axios + Vite |
-| 後端 | Spring Boot 3 + Spring Session + JavaMailSender |
+| 後端 | Spring Boot 3 + Spring Session |
 | 資料庫 | MySQL 8（全部透過 Stored Procedure 存取） |
 | 建置工具 | Gradle |
-| 密碼加密 | BCrypt (salt + hash) |
+| 密碼加密 | BCrypt（加鹽雜湊） |
 
 ---
 
 ## 功能
 
-- 註冊：手機號碼 + Email + 密碼（BCrypt 加密儲存）
-- 登入：手機號碼 + 密碼 → 寄送 OTP 至 Email → 驗證後建立 Session
-- 發文：新增、列出所有發文、編輯、刪除（僅限本人）
-- 留言：對發文新增留言
-- 安全防護：SQL Injection（Stored Procedure 參數化）、XSS（Filter + 內容 Sanitize）
+- **註冊**：使用者名稱 + 手機號碼 + 密碼，密碼以 BCrypt 加密儲存
+- **登入**：手機號碼 + 密碼驗證，成功後建立 Session
+- **發文**：新增、列出所有發文、編輯、刪除（僅限本人）
+- **留言**：對任意發文新增留言
+- **安全防護**：SQL Injection（Stored Procedure 參數化輸入）、XSS（Filter 攔截 + 內容 Sanitize）
 
 ---
 
@@ -30,23 +30,27 @@
 
 ```
 bank_exam/
-├── demo/                   # Spring Boot 後端
-│   ├── src/main/java/bank_exam/demo/
-│   │   ├── controller/     # 展示層
-│   │   ├── service/        # 業務層
-│   │   ├── dao/            # 資料層
-│   │   └── constants/      # 共用層
+├── demo/                        # Spring Boot 後端
 │   ├── DB/
-│   │   ├── DDL.sql         # 建表語法
-│   │   ├── DML.sql         # 測試資料
+│   │   ├── DDL.sql              # 建表語法
+│   │   ├── DML.sql              # 測試資料
 │   │   └── StoredProcedures.sql
-│   └── src/main/resources/
-│       └── application.properties
-└── frontend/               # Vue 3 前端
+│   └── src/main/java/bank_exam/demo/
+│       ├── controller/          # 展示層
+│       ├── service/             # 業務層
+│       ├── dao/                 # 資料層
+│       ├── filter/              # XSS 過濾（共用層）
+│       ├── constants/           # 共用常數（共用層）
+│       ├── interceptor/         # 登入攔截器
+│       ├── req/                 # Request DTO
+│       ├── res/                 # Response DTO
+│       ├── vo/                  # View Object
+│       └── entity/              # 資料庫實體
+└── frontend/                    # Vue 3 前端
     └── src/
-        ├── views/
-        ├── router/
-        └── api/
+        ├── views/               # 頁面元件
+        ├── router/              # 路由與登入守衛
+        └── api/                 # Axios API 封裝
 ```
 
 ---
@@ -66,29 +70,20 @@ bank_exam/
 在 MySQL 依序執行：
 
 ```sql
--- 建立資料表
 source demo/DB/DDL.sql
-
--- 建立 Stored Procedures
 source demo/DB/StoredProcedures.sql
-
--- 匯入測試資料（選用）
 source demo/DB/DML.sql
 ```
 
 ### 2. 後端設定
 
-編輯 `demo/src/main/resources/application.properties`，填入以下設定：
+編輯 `demo/src/main/resources/application.properties`：
 
 ```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bank_exam?serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
 spring.datasource.username=你的MySQL帳號
 spring.datasource.password=你的MySQL密碼
-
-spring.mail.username=你的Gmail帳號
-spring.mail.password=Gmail應用程式密碼（16位數）
 ```
-
-> Gmail 應用程式密碼申請：https://myaccount.google.com/apppasswords（需先開啟兩步驟驗證）
 
 ### 3. 啟動後端
 
@@ -111,19 +106,18 @@ npm run dev
 
 ---
 
-## 主要 API
+## API 列表
 
 | 方法 | 路徑 | 說明 | 需登入 |
-|------|------|------|--------|
+|------|------|------|:------:|
 | POST | /api/users/register | 註冊 | ✗ |
-| POST | /api/users/login | 登入（取得OTP） | ✗ |
-| POST | /api/users/verify-otp | OTP 驗證 | ✗ |
+| POST | /api/users/login | 登入 | ✗ |
 | POST | /api/users/logout | 登出 | ✓ |
-| GET  | /api/posts | 取得所有發文 | ✗ |
+| GET | /api/posts | 取得所有發文 | ✗ |
 | POST | /api/posts | 新增發文 | ✓ |
-| PUT  | /api/posts/{id} | 編輯發文 | ✓ |
+| PATCH | /api/posts/{id} | 編輯發文 | ✓ |
 | DELETE | /api/posts/{id} | 刪除發文 | ✓ |
-| GET  | /api/posts/{id}/comments | 取得留言 | ✗ |
+| GET | /api/posts/{id}/comments | 取得留言 | ✗ |
 | POST | /api/posts/{id}/comments | 新增留言 | ✓ |
 
 ---
@@ -136,5 +130,3 @@ DML.sql 已內建兩組測試帳號，密碼皆為 `Password123`：
 |---------|-------|
 | 0912345678 | alice@example.com |
 | 0923456789 | bob@example.com |
-
-| 0987654321 | aass7788000@gmail.com | 密碼:12345678 |
