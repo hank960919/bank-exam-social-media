@@ -1,7 +1,9 @@
 <template>
   <div class="auth-wrap">
     <div class="auth-card">
-      <h2>註冊帳號</h2>
+      <div class="logo">💬</div>
+      <h2>社群媒體平台</h2>
+      <p class="subtitle">建立你的帳號</p>
       <p class="err" v-if="error">{{ error }}</p>
       <form @submit.prevent="handleRegister">
         <label>使用者名稱</label>
@@ -10,8 +12,8 @@
         <label>手機號碼</label>
         <input v-model="form.phone" placeholder="09xxxxxxxx" required />
 
-        <label>Email</label>
-        <input v-model="form.email" type="email" placeholder="your@email.com" required />
+        <label>Email（選填）</label>
+        <input v-model="form.email" type="email" placeholder="your@email.com" />
 
         <label>密碼</label>
         <input v-model="form.password" type="password" placeholder="至少 8 個字元" required />
@@ -58,26 +60,33 @@ async function handleRegister() {
 </script>
 
 <style scoped>
-.auth-wrap { display: flex; justify-content: center; padding: 60px 16px; }
+.auth-wrap {
+  min-height: 100vh; display: flex; justify-content: center; align-items: center;
+  background: linear-gradient(135deg, #e3f0ff 0%, #f0f2f5 100%); padding: 24px 16px;
+}
 .auth-card {
-  background: white; border-radius: 8px; padding: 32px;
-  width: 100%; max-width: 420px; box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  background: white; border-radius: 16px; padding: 40px 36px;
+  width: 100%; max-width: 420px; box-shadow: 0 4px 24px rgba(0,0,0,0.1);
 }
-h2 { margin-bottom: 20px; color: #1877f2; }
-label { display: block; margin: 12px 0 4px; font-size: 0.9rem; font-weight: 500; }
+.logo { font-size: 2.5rem; text-align: center; margin-bottom: 8px; }
+h2 { text-align: center; color: #1877f2; font-size: 1.4rem; margin-bottom: 4px; }
+.subtitle { text-align: center; color: #888; font-size: 0.9rem; margin-bottom: 24px; }
+label { display: block; margin: 14px 0 5px; font-size: 0.88rem; font-weight: 600; color: #444; }
 input, textarea {
-  width: 100%; padding: 10px; border: 1px solid #ddd;
-  border-radius: 6px; font-size: 0.95rem;
+  width: 100%; padding: 11px 14px; border: 1px solid #e0e0e0;
+  border-radius: 8px; font-size: 0.95rem; transition: border-color 0.2s;
 }
+input:focus, textarea:focus { outline: none; border-color: #1877f2; box-shadow: 0 0 0 3px rgba(24,119,242,0.1); }
 textarea { height: 80px; resize: vertical; }
 button {
-  margin-top: 20px; width: 100%; padding: 12px;
+  margin-top: 24px; width: 100%; padding: 13px;
   background: #1877f2; color: white; border: none;
-  border-radius: 6px; font-size: 1rem; cursor: pointer;
+  border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s;
 }
 button:hover:not(:disabled) { background: #1565c0; }
-button:disabled { opacity: 0.6; cursor: not-allowed; }
-.err { color: #e53935; margin-bottom: 12px; font-size: 0.9rem; }
-.switch { text-align: center; margin-top: 16px; font-size: 0.9rem; }
-.switch a { color: #1877f2; text-decoration: none; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.err { color: #e53935; margin-bottom: 8px; font-size: 0.88rem; background: #fdecea; padding: 8px 12px; border-radius: 6px; }
+.switch { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666; }
+.switch a { color: #1877f2; text-decoration: none; font-weight: 500; }
 </style>

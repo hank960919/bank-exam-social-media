@@ -12,7 +12,6 @@ public class RegisterReq {
     @Pattern(regexp = "^09\\d{8}$", message = "手機號碼格式不正確（需為 09xxxxxxxx）")
     private String phone;
 
-    @NotBlank(message = "請輸入 Email")
     @Email(message = "Email 格式不正確")
     private String email;
 

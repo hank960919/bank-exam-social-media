@@ -15,7 +15,7 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const publicPaths  = ['/login', '/register']
-  const loggedIn     = !!sessionStorage.getItem('userId')
+  const loggedIn     = !!localStorage.getItem('userId')
 
   // 未登入 → 強制導向登入頁
   if (!publicPaths.includes(to.path) && !loggedIn) {

@@ -3,7 +3,6 @@ package bank_exam.demo.controller;
 import bank_exam.demo.constants.ReplyMessage;
 import bank_exam.demo.req.LoginReq;
 import bank_exam.demo.req.RegisterReq;
-import bank_exam.demo.req.VerifyOtpReq;
 import bank_exam.demo.res.BasicRes;
 import bank_exam.demo.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -29,20 +28,12 @@ public class UserController {
         return ResponseEntity.status(res.getCode()).body(res);
     }
 
-    // Step 1：帳密驗證，成功後發 OTP
     @PostMapping("/login")
-    public ResponseEntity<BasicRes<Void>> login(@Valid @RequestBody LoginReq req) {
-        BasicRes<Void> res = userService.login(req);
-        return ResponseEntity.status(res.getCode()).body(res);
-    }
-
-    // Step 2：OTP 驗證，成功後建立 session
-    @PostMapping("/verify-otp")
-    public ResponseEntity<BasicRes<Map<String, Object>>> verifyOtp(
-            @Valid @RequestBody VerifyOtpReq req,
+    public ResponseEntity<BasicRes<Map<String, Object>>> login(
+            @Valid @RequestBody LoginReq req,
             HttpSession session) {
 
-        BasicRes<Map<String, Object>> res = userService.verifyOtp(req);
+        BasicRes<Map<String, Object>> res = userService.login(req);
         if (res.getCode() == ReplyMessage.SUCCESS) {
             session.setAttribute("userId",   res.getData().get("userId"));
             session.setAttribute("userName", res.getData().get("userName"));
